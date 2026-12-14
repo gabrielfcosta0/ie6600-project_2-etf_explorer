@@ -207,20 +207,20 @@ with tab_map:
                     f'background:{hex_color};margin-right:8px;border-radius:2px;"></span>'
                 )
 
-            rows = []
-            for iso in sorted(countries, key=lambda c: -known.get(c, -1)):
-                w = known.get(iso)
-                value = f"{w:.1f}%" if w is not None else "n/a"
-                rows.append(f"{swatch(color)}{NAMES.get(iso, iso)}: {value}")
-
+            # Only countries with a verified weight are listed; the rest are grouped as "Other".
+            # The map still colours every country in the fund.
+            rows = [
+                f"{swatch(color)}{NAMES.get(iso, iso)}: {w:.1f}%"
+                for iso, w in sorted(known.items(), key=lambda kv: -kv[1])
+            ]
             remainder = 100 - sum(known.values())
-            if known and remainder > 0.5:
-                rows.append(f"{swatch('#bbbbbb')}Other / not listed: {remainder:.1f}%")
+            if remainder > 0.05:
+                rows.append(f"{swatch(color)}Other countries: {remainder:.1f}%")
 
             st.markdown("<br>".join(rows), unsafe_allow_html=True)
             st.caption(
-                "Weights are a single current snapshot applied to all dates. "
-                "'n/a' means no verified weight has been entered yet."
+                "Weights are a single snapshot applied to all dates. "
+                "Countries without a verified weight are grouped under Other countries."
             )
 
 st.markdown("---")
