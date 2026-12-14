@@ -1,0 +1,14 @@
+# Credentials and local config
+.aws/
+.env
+*.env
+
+# Data (read from S3 at runtime, not committed)
+*.csv
+
+# Python and notebook artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
