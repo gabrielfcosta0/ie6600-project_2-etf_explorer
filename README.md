@@ -24,4 +24,4 @@ Built for IE 6600 (Project 2).
 - **Start command:** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
 - **Environment variables:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, and `S3_BUCKET`. Set these in the Render dashboard, not in the code.
 
-The free Render tier spins down after 15 minutes of inactivity, so the first load after a pause can take up to a minute.
+
