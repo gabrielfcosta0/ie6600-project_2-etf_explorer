@@ -17,6 +17,13 @@ LABELS = {
     "BSV": "BSV (Short-Term Bonds)",
     "IAU": "IAU (Gold)",
     "NVDA": "NVDA",
+    "VFV": "VFV (US-S&P 500)",
+    "VDU": "VDU (Developed ex-US)",
+    "XEMC": "XEMC (Emerging Markets ex-China)",
+    "XEC": "XEC (Emerging Markets)",
+    "ZGLD": "ZGLD (Gold)",
+    "XEQT": "XEQT (All-Equity Portfolio)",
+    "XWD": "XWD (World Developed)",
 }
 TICKER_BY_LABEL = {label: ticker for ticker, label in LABELS.items()}
 
@@ -27,6 +34,12 @@ FUND_COLORS = {
     "VEA": "#e76f51",
     "VWO": "#8e44ad",
     "BSV": "#e9c46a",
+    "VFV": "#c0392b",
+    "VDU": "#16a085",
+    "XEMC": "#d35400",
+    "XEC": "#2c3e50",
+    "XEQT": "#7f8c8d",
+    "XWD": "#b7950b",
 }
 
 # Country names for the legend (ISO-3 code -> name)
@@ -63,7 +76,13 @@ COUNTRIES = {
     "VEA": DEVELOPED_EX_US | {"KOR"},
     "VWO": EMERGING,
     "BSV": US,
-}
+    "VFV": US,
+    "VDU": DEVELOPED_EX_US | {"KOR"},
+    "XEMC": EMERGING - {"CHN"},
+    "XEC": EMERGING,
+    "XEQT": US | DEVELOPED_EX_US | EMERGING,
+    "XWD": US | DEVELOPED_EX_US,
+}  # ZGLD is excluded on purpose: no map or holdings
 
 # Percent weight of each country in each fund (current snapshot, applied to all dates).
 # Source: Vanguard fund factsheets, as of September 30, 2026. Each lists only the ten largest
@@ -78,6 +97,72 @@ WEIGHTS = {
     "VWO": {"TWN": 35.1, "CHN": 26.0, "IND": 16.0, "BRA": 4.5, "ZAF": 3.6,
             "SAU": 3.0, "MEX": 1.9, "MYS": 1.7, "THA": 1.7, "ARE": 1.6},
     "BSV": {"USA": 95.0},
+    "VFV": {"USA": 100.0},
+    "VDU": {"JPN": 21.5, "GBR": 11.6, "CAN": 11.2, "KOR": 7.6, "CHE": 7.4,
+            "FRA": 6.9, "DEU": 6.4, "AUS": 5.7, "NLD": 3.5, "ESP": 3.0},
+    "XEMC": {"TWN": 36.1, "KOR": 26.7, "IND": 13.3, "BRA": 5.1, "ZAF": 3.7},
+    "XEC": {"TWN": 28.7, "KOR": 19.0, "CHN": 18.7, "IND": 12.9},
+    "XEQT": {"USA": 45.0, "CAN": 25.0},
+    "XWD": {"USA": 71.0, "JPN": 6.0, "GBR": 3.9},
+}
+
+# Top holdings as a percent of total net assets (Vanguard factsheets, as of Sep 30, 2026).
+# VOO's factsheet shows only its top seven. BSV's factsheet lists bond categories, not holdings.
+HOLDINGS = {
+    "VT": [
+        ("NVIDIA", 4.6), ("Apple", 4.1), ("Microsoft", 3.3), ("Alphabet", 3.1),
+        ("Amazon", 2.1), ("TSMC", 1.6), ("Broadcom", 1.4), ("Meta Platforms", 1.4),
+        ("Micron", 1.0), ("Tesla", 0.9),
+    ],
+    "VOO": [
+        ("NVIDIA", 8.4), ("Apple", 7.4), ("Microsoft", 5.8), ("Alphabet", 5.5),
+        ("Amazon", 3.7), ("Broadcom", 2.5), ("Meta Platforms", 2.4),
+    ],
+    "VEA": [
+        ("Samsung Electronics", 3.2), ("SK hynix", 2.3), ("ASML", 2.2), ("HSBC", 1.1),
+        ("Roche", 0.9), ("Shell", 0.9), ("Royal Bank of Canada", 0.9), ("Novartis", 0.8),
+        ("Mitsubishi UFJ Financial", 0.8), ("AstraZeneca", 0.8),
+    ],
+    "VWO": [
+        ("TSMC", 16.4), ("Tencent", 2.9), ("Alibaba", 2.2), ("MediaTek", 1.9),
+        ("Delta Electronics", 1.0), ("China Construction Bank", 1.0), ("Hon Hai (Foxconn)", 0.8),
+        ("ICBC", 0.7), ("HDFC Bank", 0.7), ("Reliance Industries", 0.7),
+    ],
+    "VFV": [
+        ("Apple", 8.15), ("NVIDIA", 5.82), ("Microsoft", 5.70), ("Amazon", 4.00),
+        ("Alphabet (both classes)", 4.92), ("Broadcom", 2.43), ("Meta Platforms", 2.20),
+        ("Tesla", 1.84), ("Eli Lilly", 1.76),
+    ],
+    "VDU": [
+        ("Samsung Electronics", 2.18), ("SK hynix", 1.75), ("ASML", 1.64), ("Roche", 1.10),
+        ("HSBC", 0.91), ("Novartis", 0.91), ("Shell", 0.90), ("AstraZeneca", 0.88),
+        ("Nestle", 0.86), ("Royal Bank of Canada", 0.85),
+    ],
+    "XEC": [
+        ("Taiwan Semiconductor", 10.46), ("Tencent", 4.12), ("Samsung Electronics", 3.63),
+        ("Alibaba", 2.70), ("SK hynix", 2.11), ("HDFC Bank", 0.99), ("Reliance Industries", 0.85),
+    ],
+    # XEQT holds other iShares ETFs, not stocks, so these rows are underlying funds.
+    "XEQT": [
+        ("iShares S&P/TSX Capped Composite", 25.82), ("iShares Core S&P Total US", 25.46),
+        ("iShares MSCI EAFE IMI", 24.57), ("iShares Core S&P Total US Stock", 18.72),
+        ("iShares MSCI Emerging Markets", 5.36),
+    ],
+    "XWD": [
+        ("NVIDIA", 5.34), ("Apple", 4.80), ("Microsoft", 3.55), ("Amazon", 2.41),
+        ("Alphabet", 2.13),
+    ],
+}
+
+# Source note shown under each fund's legend
+DEFAULT_NOTE = "Country weights and holdings from Vanguard factsheets, as of Sep 30, 2026."
+NOTES = {
+    "VFV": "VFV: country and holdings from Vanguard Canada, as at Nov 30, 2026. Alphabet's two share classes are combined.",
+    "VDU": "VDU: country and holdings from Vanguard Canada, as at Nov 30, 2026.",
+    "XEMC": "XEMC: country weights are the MSCI Emerging Markets ex China index (a proxy for the fund). No holdings percentages were found, so none are shown.",
+    "XEC": "XEC: country weights are the MSCI Emerging Markets IMI index as of Oct 2026 (a proxy). Holdings are from stockanalysis, Jan 9, 2026. The iShares ETF it holds is left out.",
+    "XEQT": "XEQT is a fund of funds. Its country split is approximate, from the target allocation (Canada 25%, US 45%, developed ex-US 25%, emerging 5%). Holdings are underlying iShares ETFs, from a June 2026 factsheet.",
+    "XWD": "XWD: MarketScreener (Dec 2026) and stockanalysis disagree, so these figures are approximate. Only five holdings were found.",
 }
 
 
@@ -95,23 +180,103 @@ df = load_prices()
 
 # Sidebar controls. NVDA is off by default and can be added here.
 st.sidebar.header("Controls")
-DEFAULT_FUNDS = [LABELS[t] for t in LABELS if t != "NVDA"]
+DEFAULT_FUNDS = [LABELS[t] for t in ["VT", "VOO", "VEA", "VWO", "BSV", "IAU"]]
 funds = st.sidebar.multiselect("Funds", list(LABELS.values()), default=DEFAULT_FUNDS)
 if not funds:
     st.warning("Select at least one fund.")
     st.stop()
 
 min_date, max_date = df.index.min().to_pydatetime(), df.index.max().to_pydatetime()
-start, end = st.sidebar.slider("Date range", min_date, max_date, (min_date, max_date))
+all_years = sorted(df.index.year.unique().tolist())
+first_year, last_year = all_years[0], all_years[-1]
+
+
+def years_to_dates(s, e):
+    lo = max(min_date, pd.Timestamp(f"{s}-01-01").to_pydatetime())
+    hi = min(max_date, pd.Timestamp(f"{e}-12-31").to_pydatetime())
+    return lo, hi
+
+
+def set_range(s, e):
+    # Quick presets: update the year selectors and the slider together
+    st.session_state["start_year"] = s
+    st.session_state["end_year"] = e
+    st.session_state["date_range"] = years_to_dates(s, e)
+
+
+def on_year_change():
+    s, e = st.session_state["start_year"], st.session_state["end_year"]
+    if s <= e:
+        st.session_state["date_range"] = years_to_dates(s, e)
+
+
+def on_slider_change():
+    lo, hi = st.session_state["date_range"]
+    st.session_state["start_year"] = lo.year
+    st.session_state["end_year"] = hi.year
+
+
+def set_common_start(selected):
+    # Start the range on the first week where every selected fund has a price
+    common = df[list(selected)].dropna()
+    if common.empty:
+        return
+    lo = common.index.min().to_pydatetime()
+    st.session_state["date_range"] = (lo, max_date)
+    st.session_state["start_year"] = lo.year
+    st.session_state["end_year"] = last_year
+
+
+if "date_range" not in st.session_state:
+    set_range(first_year, last_year)
+
+st.sidebar.markdown("**Quick ranges**")
+q1, q2 = st.sidebar.columns(2)
+q1.button("2020 to now", on_click=set_range, args=(2020, last_year))
+q2.button("2022 to now", on_click=set_range, args=(2022, last_year))
+q3, q4 = st.sidebar.columns(2)
+q3.button("Last 5 years", on_click=set_range, args=(max(first_year, last_year - 4), last_year))
+q4.button("Full history", on_click=set_range, args=(first_year, last_year))
+st.sidebar.button(
+    "Common start for selected funds",
+    on_click=set_common_start,
+    args=(tuple(funds),),
+)
+
+st.sidebar.selectbox("Start year", all_years, key="start_year", on_change=on_year_change)
+st.sidebar.selectbox("End year", all_years, key="end_year", on_change=on_year_change)
+date_range = st.sidebar.slider(
+    "Date range", min_date, max_date, key="date_range", on_change=on_slider_change
+)
+
+start, end = date_range
+if start.year > end.year:
+    st.sidebar.error("Start year must be on or before end year.")
+    st.stop()
 
 # Filtered data
 sub = df.loc[start:end, funds]
-sub_ret = sub.pct_change().dropna()
+
+# Some funds start later (e.g. ZGLD in 2024). Hide funds with no prices in this range.
+no_data = sub.columns[sub.isna().all()].tolist()
+if no_data:
+    st.warning(
+        "No prices in this date range for: " + ", ".join(no_data)
+        + ". They are hidden from the charts until the range includes their data."
+    )
+    sub = sub.drop(columns=no_data)
+if sub.empty:
+    st.warning("None of the selected funds have data in this date range. Widen the range.")
+    st.stop()
+
+sub_ret = sub.pct_change()
 
 st.title("Multi-Asset ETF Explorer: Diversification Across Asset Classes")
 st.markdown(
-    "Weekly closing prices since January 2011, adjusted for dividends and splits. "
-    "TODO: add an introduction explaining what the app shows and why it matters."
+    "This app explores the weekly closing prices of a variety of ETFs, allowing for a quick and easy "
+    "comparison between the different assets across different time ranges. The different visualisations "
+    "provide distinct insights into the ETFs, ranging from yearly performance to their actual composition. "
+    "All the values have been adjusted to be displayed in USD."
 )
 
 tab_growth, tab_risk, tab_years, tab_map = st.tabs(
@@ -119,13 +284,16 @@ tab_growth, tab_risk, tab_years, tab_map = st.tabs(
 )
 
 with tab_growth:
-    growth = sub / sub.iloc[0] * 10_000
+    # Each fund starts at $10,000 on its first available week
+    growth = sub.apply(lambda c: c / c.dropna().iloc[0] * 10_000)
     fig = px.line(growth, labels={"value": "Value ($)", "date": ""})
     st.plotly_chart(fig, use_container_width=True)
 
 with tab_risk:
-    n = len(sub_ret)
-    ann_return = (1 + sub_ret).prod() ** (52 / n) - 1
+    # Each fund uses only the weeks it has data for
+    ann_return = sub_ret.apply(
+        lambda r: (1 + r.dropna()).prod() ** (52 / r.count()) - 1
+    )
     ann_vol = sub_ret.std() * np.sqrt(52)
     summary = pd.DataFrame({"Annualized return": ann_return, "Annualized volatility": ann_vol})
     fig = px.scatter(
@@ -142,7 +310,9 @@ with tab_risk:
     st.plotly_chart(fig, use_container_width=True)
 
 with tab_years:
-    yearly = sub_ret.groupby(sub_ret.index.year).apply(lambda x: (1 + x).prod() - 1)
+    yearly = sub_ret.groupby(sub_ret.index.year).apply(
+        lambda x: (1 + x).prod(min_count=1) - 1
+    )
     yearly.index.name = "year"
     years = yearly.index.tolist()
     long = yearly.reset_index().melt(id_vars="year", var_name="fund", value_name="return")
@@ -170,7 +340,7 @@ with tab_map:
     # Only selected funds that have a country breakdown
     map_choices = [label for label in funds if TICKER_BY_LABEL[label] in COUNTRIES]
     if not map_choices:
-        st.info("Select VT, VOO, VEA, VWO, or BSV in the sidebar to see its country exposure.")
+        st.info("Select a fund other than IAU, NVDA, or ZGLD in the sidebar to see its country exposure.")
     else:
         choice = st.selectbox("Fund to highlight", map_choices)
         ticker = TICKER_BY_LABEL[choice]
@@ -223,5 +393,19 @@ with tab_map:
                 "Countries without a verified weight are grouped under Other countries."
             )
 
+            top = HOLDINGS.get(ticker)
+            if top:
+                st.markdown(f"**Top holdings in {choice}**")
+                h_rows = [f"{swatch(color)}{name}: {w:.1f}%" for name, w in top]
+                other_holdings = 100 - sum(w for _, w in top)
+                h_rows.append(f"{swatch(color)}Other holdings: {other_holdings:.1f}%")
+                st.markdown("<br>".join(h_rows), unsafe_allow_html=True)
+            st.caption(NOTES.get(ticker, DEFAULT_NOTE))
+
 st.markdown("---")
-st.markdown("**Takeaway:** TODO: replace with what your charts show.")
+st.markdown(
+    "**Takeaway:** The purpose of this app is not to direct the viewer into any specific investments. "
+    "A popular saying in the finance world is that past performance is not a guarantee of future returns. "
+    "This is merely an informational tool. Having said that, in the date range comprised in our database, "
+    "investments in the US-S&P 500 have yielded the highest returns among the broad-market index funds shown."
+)
