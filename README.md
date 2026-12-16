@@ -16,33 +16,7 @@ Built for IE 6600 (Project 2).
 - `app.py`: the Streamlit app. It reads the CSV from S3 and caches the result.
 - `requirements.txt`: Python dependencies.
 
-## Running locally
 
-1. Install the dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Configure AWS credentials with `aws configure`, which saves them to `~/.aws/credentials`.
-
-3. Set the bucket name:
-
-   ```bash
-   export S3_BUCKET=your-bucket-name
-   ```
-
-4. Upload the data (only needed once):
-
-   ```bash
-   python pull_data.py
-   ```
-
-5. Start the app:
-
-   ```bash
-   streamlit run app.py
-   ```
 
 ## Deployment (Render)
 
