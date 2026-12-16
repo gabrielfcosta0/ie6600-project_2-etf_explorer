@@ -1,6 +1,6 @@
 # Multi-Asset ETF Explorer
 
-A Streamlit app that visualizes weekly prices of seven funds since January 2011: VT, VOO, VEA, VWO, BSV, IAU, and NVDA. The data is read from an AWS S3 bucket at runtime.
+A Streamlit app that visualizes weekly prices of several ETFs since January 2011 The data is read from an AWS S3 bucket at runtime.
 
 Built for IE 6600 (Project 2).
 
